@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <div class="container">
+        <h2>home</h2>
+        <p>Welcome {{ request.user.username }} to the home page!</p>
+        <a href="{% url 'protected' %}">Go to Protected page</a>
+       <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+         </form>
+    </div>
+    
+</body>
+</html>
